@@ -1,7 +1,7 @@
 UPDATE YOUR EXISTING VERCEL SITE
 
 1. Extract this project ZIP.
-2. Copy the CONTENTS of the `harshak-engineering-portfolio` folder into the root of your existing GitHub `Portfolio` repository, overwriting old files. Do not create a nested project folder.
+2. Copy the CONTENTS of the `PortfolioWebsite` folder into the root of your existing GitHub `Portfolio` repository, overwriting old files. Do not create a nested project folder.
 3. In the repository root, run:
 
    npm install

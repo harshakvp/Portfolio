@@ -16,19 +16,20 @@
 12. Rebuilt the skills section into discipline-based groups and subgroups.
 13. Updated the portfolio contact email to `harshakvp.contact@gmail.com`.
 14. Added distinct **View resume** and **Download resume** actions and updated the bundled resume PDF from the latest uploaded resume.
+15. Restored the missing load-estimation project photograph at `public/images/project-load-estimation.jpeg`, matching the exact image path already referenced by Project 04. The five-project order and project copy were already present in the uploaded version and were left unchanged.
 
 ## Publish these changes to the existing Vercel site
 
 The live site will not change until this revision is pushed to the GitHub repository linked to Vercel.
 
-1. Extract `harshak-engineering-portfolio.zip`.
+1. Extract `PortfolioWebsite-load-estimation-fixed.zip`.
 2. Open your existing local clone of the GitHub `Portfolio` repository. If you do not have one yet, clone it:
 
    ```bash
    git clone https://github.com/harshakvp/Portfolio.git
    ```
 
-3. Copy the *contents* of the extracted `harshak-engineering-portfolio` folder into the repository root and overwrite the older files. Keep the root structure as `package.json`, `src/`, `public/`, etc. Do not create a nested `harshak-engineering-portfolio/harshak-engineering-portfolio/` directory.
+3. Copy the *contents* of the extracted `PortfolioWebsite` folder into the repository root and overwrite the older files. Keep the root structure as `package.json`, `src/`, `public/`, etc. Do not create a nested `PortfolioWebsite/PortfolioWebsite/` directory.
 4. In the repository folder, run:
 
    ```bash
