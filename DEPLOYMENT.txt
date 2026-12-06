@@ -1,0 +1,10 @@
+VERCEL DEPLOYMENT
+
+1. Extract the ZIP.
+2. Run: npm install
+3. Run: npm run dev (local preview)
+4. Push the project to a GitHub repository.
+5. Import that repository in Vercel and deploy with the default Next.js settings.
+
+No API keys, environment variables, database, or contact-form backend are required.
+The contact form uses mailto and opens the visitor's configured email application.
