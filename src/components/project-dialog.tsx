@@ -64,12 +64,12 @@ export default function ProjectDialog({ project, onClose }: ProjectDialogProps) 
           <DetailList title="Results & evidence" items={project.results} />
         </div>
 
-        <div className="dialog-tech">
-          <h3>Technologies</h3>
-          <div className="tag-list">{project.technologies.map((tag) => <span key={tag}>{tag}</span>)}</div>
-        </div>
-
-        {project.note && <p className="project-note">{project.note}</p>}
+        {project.tools.length > 0 && (
+          <div className="dialog-tech">
+            <h3>Software &amp; Tools</h3>
+            <div className="tag-list">{project.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
+          </div>
+        )}
         <div className="dialog-actions">
           {project.github ? (
             <a className="button button-primary" href={project.github} target="_blank" rel="noreferrer">

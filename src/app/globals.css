@@ -136,6 +136,8 @@ button { color: inherit; }
 .hero-role { margin: 31px 0 0; font-size: 15px; font-weight: 700; letter-spacing: -.02em; }
 .hero-intro { max-width: 490px; margin: 13px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
+.resume-download-link { display: inline-flex; align-items: center; gap: 7px; padding: 0 4px; color: var(--forest); font-size: 10px; font-weight: 750; transition: color .2s ease; }
+.resume-download-link:hover { color: var(--leaf); }
 .hero-socials { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 36px; }
 .hero-socials a { display: inline-flex; align-items: center; gap: 7px; color: #516159; font-size: 10px; font-weight: 700; transition: color .2s ease; }
 .hero-socials a svg:last-child { color: var(--leaf); }
@@ -144,12 +146,6 @@ button { color: inherit; }
 .hero-image-wrap { position: relative; width: 100%; aspect-ratio: .81; overflow: hidden; background: #d9ddd8; }
 .hero-image { object-fit: cover; object-position: 50% 29%; filter: saturate(.83); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
 .hero-image-wrap:hover .hero-image { transform: scale(1.035); }
-.portrait-label {
-  position: absolute; right: 0; bottom: 0; padding: 10px 13px; background: var(--mint);
-  color: var(--forest); font-size: 9px; font-weight: 850; letter-spacing: .13em;
-}
-.hero-image-note { display: flex; justify-content: space-between; padding-top: 12px; color: var(--muted); font-size: 8px; font-weight: 750; letter-spacing: .16em; }
-.hero-image-note span:first-child { color: var(--leaf); }
 .hero-geometry { position: absolute; z-index: -1; top: -40px; right: -33px; color: var(--leaf); opacity: .7; font-size: 78px; line-height: 1; }
 .hero-bottomline {
   display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center;
@@ -219,10 +215,6 @@ button { color: inherit; }
 .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 23px; margin-top: 24px; padding-top: 17px; border-top: 1px solid var(--line); }
 .github-link { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-size: 10px; font-weight: 800; transition: color .2s ease; }
 .github-link:hover { color: var(--leaf); }
-.unavailable-link { color: #89938d; font-size: 9px; font-weight: 650; }
-.project-footnote { display: flex; justify-content: space-between; gap: 24px; padding-top: 20px; }
-.project-footnote span { color: var(--leaf); font-size: 8px; font-weight: 850; letter-spacing: .15em; }
-.project-footnote p { max-width: 430px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; text-align: right; }
 
 /* Project detail dialog */
 .dialog-backdrop {
@@ -250,7 +242,6 @@ button { color: inherit; }
 .detail-block li::marker { color: var(--leaf); }
 .dialog-tech { padding-top: 22px; }
 .dialog-tech h3 { margin-bottom: 12px; }
-.project-note { margin: 17px 0 0; padding-left: 12px; border-left: 2px solid var(--mint); color: var(--muted); font-size: 10px; line-height: 1.6; }
 .dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 25px; }
 .dialog-actions .button { min-height: 42px; font-size: 10px; }
 .dialog-actions .text-action { margin-left: auto; }
@@ -272,20 +263,20 @@ button { color: inherit; }
 .experience-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 19px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .experience-columns ul { display: grid; gap: 8px; margin: 12px 0 0; padding: 0 0 0 14px; color: #52625a; font-size: 10px; line-height: 1.6; }
 .experience-columns li::marker { color: var(--leaf); }
-.experience-caveat { margin: 14px 0 0; color: #78837c; font-size: 9px; font-style: italic; line-height: 1.6; }
 
 /* Skills */
 .skills-section { background: var(--paper); }
 .skills-section .section-heading { margin-bottom: 47px; }
 .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.skill-group { min-height: 210px; padding: 24px 24px 27px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s ease; }
+.skill-group { min-height: 250px; padding: 24px 24px 27px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transition: background .2s ease; }
 .skill-group:hover { background: rgba(176, 228, 204, .16); }
 .skill-group-top { display: flex; justify-content: space-between; align-items: center; color: var(--leaf); }
 .skill-group-top span { font-size: 9px; font-weight: 850; letter-spacing: .14em; }
-.skill-group h3 { max-width: 290px; margin: 26px 0 18px; font-size: 17px; font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
-.skill-items { display: flex; flex-wrap: wrap; gap: 7px 13px; }
-.skill-items span { color: #607168; font-size: 10px; line-height: 1.4; }
-.skill-items span:not(:last-child)::after { content: "·"; padding-left: 13px; color: var(--leaf); }
+.skill-group h3 { max-width: 290px; margin: 23px 0 20px; font-size: 17px; font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
+.skill-subgroups { display: grid; gap: 16px; }
+.skill-subgroup-label { display: block; margin-bottom: 8px; color: var(--leaf); font-size: 8px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+.skill-items { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-items span { padding: 6px 8px; border: 1px solid rgba(40, 90, 72, .15); background: rgba(176, 228, 204, .12); color: #51645b; font-size: 9px; line-height: 1.35; }
 
 /* Credentials and achievements */
 .credentials-section { background: #eef1ec; }
@@ -299,7 +290,6 @@ button { color: inherit; }
 .credential-copy p span { color: var(--leaf); padding: 0 3px; }
 .credential-link { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid rgba(40, 90, 72, .35); color: var(--forest); transition: color .2s, background .2s; }
 .credential-link:hover { background: var(--forest); color: white; }
-.credential-missing { color: #89938d; font-size: 8px; white-space: nowrap; }
 .achievement-panel { padding-left: 28px; border-left: 1px solid var(--line); }
 .achievement-list { border-top: 1px solid var(--line); }
 .achievement-item { position: relative; display: grid; grid-template-columns: 40px 1fr auto; gap: 13px; align-items: start; padding: 25px 0; border-bottom: 1px solid var(--line); }
@@ -308,8 +298,6 @@ button { color: inherit; }
 .achievement-item h3 { max-width: 270px; margin: 8px 0 7px; font-size: 14px; line-height: 1.3; letter-spacing: -.025em; }
 .achievement-item p { margin: 0; color: var(--muted); font-size: 9px; }
 .achievement-rank { color: rgba(40, 90, 72, .42); font-size: 31px; font-weight: 750; letter-spacing: -.08em; }
-.achievement-note { display: flex; align-items: start; gap: 8px; margin-top: 18px; color: var(--muted); font-size: 9px; line-height: 1.6; }
-.achievement-note svg { flex: 0 0 auto; color: var(--leaf); }
 
 /* Research */
 .research-section { background: var(--paper); }
@@ -339,7 +327,7 @@ button { color: inherit; }
 .contact-primary-link:hover { color: var(--leaf); }
 .contact-location { display: flex; align-items: center; gap: 9px; margin-top: 22px; color: var(--muted); font-size: 10px; }
 .contact-location svg { color: var(--leaf); }
-.contact-resume { margin-top: 25px; }
+.contact-resume-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px; }
 .contact-form { padding: 25px 27px 27px; background: var(--paper); border: 1px solid var(--line); }
 .form-heading { padding-bottom: 19px; margin-bottom: 19px; border-bottom: 1px solid var(--line); }
 .form-heading p { margin: 8px 0 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
@@ -402,8 +390,7 @@ button { color: inherit; }
   .hero-socials { gap: 14px; margin-top: 25px; }
   .hero-socials a { font-size: 9px; }
   .hero-image-column { padding-right: 0; }
-  .hero-image-note span:last-child { font-size: 7px; }
-  .hero-geometry { right: -18px; top: -26px; font-size: 58px; }
+    .hero-geometry { right: -18px; top: -26px; font-size: 58px; }
   .hero-bottomline { margin-top: 18px; }
   .about-grid { grid-template-columns: 1fr 1fr; gap: 6%; }
   .about-copy { padding-top: 20px; }
@@ -462,8 +449,7 @@ button { color: inherit; }
   .hero-image-column { width: min(100%, 430px); align-self: center; padding: 0; }
   .hero-image-wrap { aspect-ratio: 1.08 / 1; }
   .hero-image { object-position: 50% 28%; }
-  .hero-image-note { font-size: 7px; }
-  .hero-geometry { top: -25px; right: -13px; font-size: 55px; }
+    .hero-geometry { top: -25px; right: -13px; font-size: 55px; }
   .hero-bottomline { grid-template-columns: 1fr auto; row-gap: 10px; margin-top: 22px; padding: 16px 0; font-size: 7px; }
   .hero-bottomline span:nth-child(2) { grid-column: 1; grid-row: 2; text-align: left; }
   .hero-bottomline a { grid-column: 2; grid-row: 1 / span 2; font-size: 8px; }
@@ -500,8 +486,6 @@ button { color: inherit; }
   .project-evidence p { font-size: 9px; }
   .project-tags span { font-size: 8px; }
   .project-actions { margin-top: 18px; }
-  .project-footnote { flex-direction: column; gap: 8px; }
-  .project-footnote p { text-align: left; }
   .dialog-backdrop { align-items: end; padding: 0; }
   .project-dialog { max-height: 92vh; padding: 22px 19px 27px; }
   .dialog-topline .eyebrow { font-size: 7px; }
@@ -526,12 +510,12 @@ button { color: inherit; }
   .skill-group { min-height: unset; padding: 20px; }
   .skill-group h3 { margin: 18px 0 14px; font-size: 16px; }
   .skill-items span { font-size: 9px; }
+  .skill-subgroups { gap: 14px; }
   .credentials-grid { gap: 56px; }
   .credentials-grid .section-heading { margin-bottom: 28px; }
   .credential-item { grid-template-columns: 24px 1fr auto; gap: 8px; min-height: 75px; }
   .credential-copy h3 { font-size: 10px; line-height: 1.4; }
   .credential-copy p { font-size: 8px; }
-  .credential-missing { font-size: 7px; }
   .achievement-item { grid-template-columns: 34px 1fr auto; gap: 9px; }
   .achievement-icon { width: 32px; height: 32px; }
   .achievement-item h3 { font-size: 12px; }
@@ -548,6 +532,7 @@ button { color: inherit; }
   .contact-heading-row { align-items: start; }
   .contact-orbit { padding: 0; font-size: 52px; }
   .contact-grid { grid-template-columns: 1fr; gap: 36px; margin-top: 29px; }
+.contact-resume-actions { gap: 8px; }
   .contact-primary-link { grid-template-columns: 1fr auto 18px; gap: 10px; padding: 16px 0; }
   .contact-primary-link strong { grid-column: auto; grid-row: auto; font-size: 12px; }
   .contact-primary-link > svg { grid-column: auto; grid-row: auto; }

@@ -9,8 +9,8 @@ import {
   ArrowUpRight,
   Award,
   BookOpen,
-  Check,
   ExternalLink,
+  Download,
   Github,
   Linkedin,
   Mail,
@@ -25,7 +25,7 @@ import { credentials, projects, skills, type Project } from "@/lib/data";
 const linkedinUrl = "https://www.linkedin.com/in/harshakvp/";
 const githubUrl = "https://github.com/harshakvp";
 const notionPortfolioUrl = "https://www.notion.so/HARSHAK-V-P-4f4889ae8ebf4c05a5790637c39213ba";
-const emailAddress = "vp.harshak@gmail.com";
+const emailAddress = "harshakvp.contact@gmail.com";
 
 function ProjectRow({ project, index, onDetails }: { project: Project; index: number; onDetails: (project: Project) => void }) {
   const reversed = index % 2 === 1;
@@ -57,7 +57,7 @@ function ProjectRow({ project, index, onDetails }: { project: Project; index: nu
         <p className="project-overview">{project.overview}</p>
         <div className="project-evidence">
           <div>
-            <span className="mini-label">FOCUS</span>
+            <span className="mini-label">OBJECTIVE</span>
             <p>{project.objective}</p>
           </div>
           <div>
@@ -69,9 +69,11 @@ function ProjectRow({ project, index, onDetails }: { project: Project; index: nu
             <p>{project.results[0]}</p>
           </div>
         </div>
-        <div className="tag-list project-tags">
-          {project.technologies.slice(0, 5).map((tag) => <span key={tag}>{tag}</span>)}
-        </div>
+        {project.tools.length > 0 && (
+          <div className="tag-list project-tags" aria-label="Software and tools used">
+            {project.tools.map((tool) => <span key={tool}>{tool}</span>)}
+          </div>
+        )}
         <div className="project-actions">
           <button type="button" className="text-action" onClick={() => onDetails(project)}>
             View details <ArrowUpRight size={15} />
@@ -84,9 +86,7 @@ function ProjectRow({ project, index, onDetails }: { project: Project; index: nu
             <a className="github-link" href={project.resource.url} target="_blank" rel="noreferrer">
               <ExternalLink size={14} /> Design file <ArrowUpRight size={14} />
             </a>
-          ) : (
-            <span className="unavailable-link">Repository not supplied</span>
-          )}
+          ) : null}
         </div>
       </div>
     </article>
@@ -121,18 +121,19 @@ export default function HomePage() {
       <a className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-3 focus:text-white" href="#main-content">Skip to content</a>
       <Navigation />
       <main id="main-content" className="min-h-screen">
-        <section className="hero-section page-wrap" aria-labelledby="hero-title">
+        <section id="top" className="hero-section page-wrap" aria-labelledby="hero-title">
           <div className="hero-main">
             <div className="hero-copy">
               <span className="eyebrow hero-eyebrow"><i />ELECTRICAL & ELECTRONICS ENGINEERING <span className="eyebrow-separator">/</span> VIT VELLORE</span>
               <h1 id="hero-title">HARSHAK<br /><span>V P</span></h1>
               <p className="hero-role">Final-year B.Tech Electrical & Electronics Engineering student</p>
               <p className="hero-intro">
-                Working across power electronics, electrical drives and embedded hardware — turning circuit-level ideas into practical, tested engineering systems.
+                Focused on power electronics, electric drives, embedded hardware and electrical design — bringing a hands-on, systems-minded approach to turning circuit concepts into practical engineering solutions.
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">Explore projects <ArrowDown size={16} /></a>
-                <a className="button button-outline" href="/resume.pdf" download="Harshak-VP-Resume.pdf">Download resume <ArrowUpRight size={15} /></a>
+                <a className="button button-outline" href="/resume.pdf" target="_blank" rel="noreferrer">View resume <ExternalLink size={15} /></a>
+                <a className="resume-download-link" href="/resume.pdf" download="Harshak-VP-Resume.pdf"><Download size={14} /> Download</a>
               </div>
               <div className="hero-socials">
                 <a href={linkedinUrl} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={13} /></a>
@@ -143,9 +144,7 @@ export default function HomePage() {
             <div className="hero-image-column">
               <div className="hero-image-wrap">
                 <Image src="/images/profile.webp" alt="Professional portrait of Harshak V P" fill priority sizes="(max-width: 760px) 80vw, 36vw" className="hero-image" />
-                <span className="portrait-label">HVP — 2026</span>
               </div>
-              <div className="hero-image-note"><span>01</span><span>POWER · CONTROL · HARDWARE</span></div>
               <div className="hero-geometry" aria-hidden="true">✳</div>
             </div>
           </div>
@@ -161,14 +160,14 @@ export default function HomePage() {
             <SectionHeading eyebrow="A LITTLE ABOUT ME" title="Engineering that moves from analysis to implementation." number="01" />
             <div className="about-copy">
               <p className="about-lead">
-                I am a final-year EEE student at <strong>Vellore Institute of Technology</strong>, interested in the design and implementation of power conversion, motor-drive and embedded measurement systems.
+                I am a final-year Electrical and Electronics Engineering student at <strong>Vellore Institute of Technology</strong>, drawn to engineering problems where power conversion, control and hardware meet.
               </p>
               <p>
-                My project work brings together power-stage design, microcontroller firmware, PCB development, signal processing and instrumentation. An industrial substation internship has also given me practical exposure to HT/LT distribution, protection equipment and electrical drawings.
+                I enjoy taking a design from analysis to implementation — deriving converter behaviour, developing motor-control firmware, designing PCBs, interfacing sensors and validating systems on the bench. My work spans power electronics, electric drives, embedded hardware and electrical measurement, complemented by industrial exposure to substation operations, HT/LT distribution and protection systems.
               </p>
               <div className="about-focus">
                 <span>AREAS OF INTEREST</span>
-                <p>Power Electronics <b>·</b> Electrical Drives <b>·</b> Embedded Systems <b>·</b> Power Engineering <b>·</b> Renewable Energy</p>
+                <p>Power Electronics <b>·</b> Electric Drives <b>·</b> Embedded Hardware <b>·</b> Electrical Design <b>·</b> Power Systems Engineering <b>·</b> Renewable Energy</p>
               </div>
             </div>
           </div>
@@ -198,7 +197,6 @@ export default function HomePage() {
                 <ProjectRow key={project.number} project={project} index={index} onDetails={setSelectedProject} />
               ))}
             </div>
-            <div className="project-footnote"><span>TECHNICAL TRANSPARENCY</span><p>Repository links are shown only where supplied. Ongoing work and target specifications are labelled as such.</p></div>
           </div>
         </section>
 
@@ -235,7 +233,6 @@ export default function HomePage() {
                     </ul>
                   </div>
                 </div>
-                <p className="experience-caveat">Activities are described as assisted, reviewed or observed to reflect the internship scope accurately.</p>
               </div>
             </div>
           </div>
@@ -243,13 +240,20 @@ export default function HomePage() {
 
         <section id="skills" className="skills-section section-pad">
           <div className="page-wrap">
-            <SectionHeading eyebrow="TECHNICAL TOOLKIT" title="Tools I use to make things work." description="Grouped by engineering application — not proficiency scores." number="04" />
+            <SectionHeading eyebrow="TECHNICAL TOOLKIT" title="Engineering skills, organised by discipline." description="A structured view of the platforms, methods, software and interfaces used across my work." number="04" />
             <div className="skills-grid">
               {skills.map((group) => (
                 <article className="skill-group" key={group.number}>
                   <div className="skill-group-top"><span>{group.number}</span><Wrench size={16} strokeWidth={1.5} /></div>
                   <h3>{group.title}</h3>
-                  <div className="skill-items">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
+                  <div className="skill-subgroups">
+                    {group.groups.map((subgroup) => (
+                      <div className="skill-subgroup" key={subgroup.label}>
+                        <span className="skill-subgroup-label">{subgroup.label}</span>
+                        <div className="skill-items">{subgroup.items.map((item) => <span key={item}>{item}</span>)}</div>
+                      </div>
+                    ))}
+                  </div>
                 </article>
               ))}
             </div>
@@ -267,9 +271,7 @@ export default function HomePage() {
                     <div className="credential-copy"><h3>{item.name}</h3><p>{item.issuer} <span>·</span> {item.kind}</p></div>
                     {item.url ? (
                       <a className="credential-link" href={item.url} target="_blank" rel="noreferrer" aria-label={`View ${item.name} certificate`}><ExternalLink size={16} /></a>
-                    ) : (
-                      <span className="credential-missing" title="No certificate URL was supplied">Link not supplied</span>
-                    )}
+                    ) : null}
                   </article>
                 ))}
               </div>
@@ -288,7 +290,6 @@ export default function HomePage() {
                   <span className="achievement-rank">05</span>
                 </article>
               </div>
-              <div className="achievement-note"><Check size={15} /> Academic ranks and scholarships are listed as stated in the supplied resume.</div>
             </div>
           </div>
         </section>
@@ -325,7 +326,10 @@ export default function HomePage() {
                 <a className="contact-primary-link" href={githubUrl} target="_blank" rel="noreferrer"><span><Github size={18} /> GITHUB</span><strong>github.com/harshakvp</strong><ArrowUpRight size={19} /></a>
                 <a className="contact-primary-link" href={notionPortfolioUrl} target="_blank" rel="noreferrer"><span><BookOpen size={18} /> NOTION</span><strong>Previous portfolio / notes</strong><ArrowUpRight size={19} /></a>
                 <div className="contact-location"><MapPin size={17} /><span>Vellore, Tamil Nadu, India</span></div>
-                <a href="/resume.pdf" download="Harshak-VP-Resume.pdf" className="button button-primary contact-resume">Download resume <ArrowUpRight size={15} /></a>
+                <div className="contact-resume-actions">
+                  <a href="/resume.pdf" target="_blank" rel="noreferrer" className="button button-outline">View resume <ExternalLink size={15} /></a>
+                  <a href="/resume.pdf" download="Harshak-VP-Resume.pdf" className="button button-primary">Download resume <Download size={15} /></a>
+                </div>
               </div>
               <form className="contact-form" onSubmit={handleContactSubmit}>
                 <div className="form-heading"><span className="mini-label">START A CONVERSATION</span><p>This form opens a pre-filled email in your default mail application.</p></div>
